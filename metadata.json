@@ -1,0 +1,6 @@
+{
+  "name": "BGCTUB Routine Generator",
+  "description": "Class routine and timetable builder for BGC Trust University Bangladesh students with live preview, custom subjects, teacher legend, and high-res PNG/PDF export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

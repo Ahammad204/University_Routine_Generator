@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #routine-export-card,
+  #routine-export-card * {
+    visibility: visible;
+  }
+  #routine-export-card {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    min-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  /* Force landscape print if browser supports */
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+}
+
