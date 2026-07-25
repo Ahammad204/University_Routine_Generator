@@ -125,7 +125,7 @@ export const DayPeriodInput: React.FC<DayPeriodInputProps> = ({
                 <span
                   onClick={(e) => handleToggleDayEnabled(day, e)}
                   title={isEnabled ? 'Click to mark as OFF DAY' : 'Click to enable class day'}
-                  className="p-0.5 rounded hover:bg-black/10 transition-colors"
+                  className="p-1.5 rounded hover:bg-black/10 transition-colors"
                 >
                   {isEnabled ? (
                     <CheckCircle2 className={`w-4 h-4 ${isSelected ? 'text-white' : 'text-blue-900'}`} />
@@ -190,7 +190,7 @@ export const DayPeriodInput: React.FC<DayPeriodInputProps> = ({
                     <button
                       type="button"
                       onClick={() => handleSetAllActive(day)}
-                      className="px-2.5 py-1 font-bold text-blue-900 bg-blue-100 hover:bg-blue-200 border border-blue-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wider text-[11px]"
+                      className="px-2.5 py-1.5 font-bold text-blue-900 bg-blue-100 hover:bg-blue-200 border border-blue-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wider text-xs"
                       title="Set all 6 periods as active classes"
                     >
                       All Active
@@ -198,7 +198,7 @@ export const DayPeriodInput: React.FC<DayPeriodInputProps> = ({
                     <button
                       type="button"
                       onClick={() => handleClearDay(day)}
-                      className="px-2.5 py-1 font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wider text-[11px]"
+                      className="px-2.5 py-1.5 font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wider text-xs"
                       title="Set all periods as BREAK"
                     >
                       All Break
@@ -206,7 +206,7 @@ export const DayPeriodInput: React.FC<DayPeriodInputProps> = ({
                     <button
                       type="button"
                       onClick={() => handleCopyDaySchedule(day)}
-                      className="inline-flex items-center gap-1 px-2.5 py-1 font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wider text-[11px]"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 border border-slate-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wider text-xs"
                       title="Copy this day's schedule to another day"
                     >
                       <Copy className="w-3 h-3" />

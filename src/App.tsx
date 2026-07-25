@@ -118,7 +118,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobileTab('form')}
-              className={`flex-1 py-2 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+              className={`flex-1 py-2.5 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                 mobileTab === 'form' ? 'bg-blue-900 text-white shadow-xs border border-blue-700' : 'text-slate-300'
               }`}
             >
@@ -128,7 +128,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobileTab('preview')}
-              className={`flex-1 py-2 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+              className={`flex-1 py-2.5 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
                 mobileTab === 'preview' ? 'bg-emerald-800 text-white shadow-xs border border-emerald-600' : 'text-slate-300'
               }`}
             >

@@ -34,7 +34,7 @@ export const HeaderInfoEditor: React.FC<HeaderInfoEditorProps> = ({
           <button
             type="button"
             onClick={() => onLoadPreset(SAMPLE_CSE_ROUTINE)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-white bg-blue-900 hover:bg-blue-950 border border-blue-800 rounded-sm transition-colors cursor-pointer shadow-2xs uppercase tracking-wide"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-white bg-blue-900 hover:bg-blue-950 border border-blue-800 rounded-sm transition-colors cursor-pointer shadow-2xs uppercase tracking-wide"
             title="Load a realistic BGC Trust University Bangladesh CSE routine"
           >
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
@@ -43,7 +43,7 @@ export const HeaderInfoEditor: React.FC<HeaderInfoEditorProps> = ({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-red-700 bg-slate-100 hover:bg-red-50 border border-slate-300 hover:border-red-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wide"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-slate-700 hover:text-red-700 bg-slate-100 hover:bg-red-50 border border-slate-300 hover:border-red-300 rounded-sm transition-colors cursor-pointer uppercase tracking-wide"
             title="Clear all routine inputs"
           >
             <RotateCcw className="w-3.5 h-3.5" />

@@ -95,7 +95,7 @@ export const TeacherLegendEditor: React.FC<TeacherLegendEditorProps> = ({
             <button
               type="button"
               onClick={handleAddMissingInitials}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-400 rounded-sm transition-colors cursor-pointer shadow-2xs animate-pulse uppercase tracking-wide"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-amber-900 bg-amber-100 hover:bg-amber-200 border border-amber-400 rounded-sm transition-colors cursor-pointer shadow-2xs animate-pulse uppercase tracking-wide truncate max-w-full"
               title="Add teacher initials detected in your period cells"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-600" />
@@ -147,7 +147,7 @@ export const TeacherLegendEditor: React.FC<TeacherLegendEditorProps> = ({
               >
                 {/* Short Form */}
                 <div className="sm:col-span-3">
-                  <label className="block sm:hidden text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label className="block sm:hidden text-xs font-bold text-slate-500 uppercase mb-1">
                     Short Form
                   </label>
                   <div className="relative flex items-center">
@@ -157,14 +157,14 @@ export const TeacherLegendEditor: React.FC<TeacherLegendEditorProps> = ({
                       value={teacher.shortForm}
                       onChange={(e) => handleUpdateTeacher(teacher.id, 'shortForm', e.target.value)}
                       placeholder="e.g., MRA"
-                      className="w-full pl-8 pr-3 py-1.5 text-xs font-black uppercase border border-slate-300 rounded-sm focus:ring-1 focus:ring-blue-900 focus:border-blue-900 outline-none bg-white text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:text-slate-400"
+                      className="w-full pl-8 pr-3 py-2 text-xs font-black uppercase border border-slate-300 rounded-sm focus:ring-1 focus:ring-blue-900 focus:border-blue-900 outline-none bg-white text-slate-900 placeholder:normal-case placeholder:font-normal placeholder:text-slate-400"
                     />
                   </div>
                 </div>
 
                 {/* Full Name */}
                 <div className="sm:col-span-5">
-                  <label className="block sm:hidden text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label className="block sm:hidden text-xs font-bold text-slate-500 uppercase mb-1">
                     Full Name
                   </label>
                   <input
@@ -172,13 +172,13 @@ export const TeacherLegendEditor: React.FC<TeacherLegendEditorProps> = ({
                     value={teacher.fullName}
                     onChange={(e) => handleUpdateTeacher(teacher.id, 'fullName', e.target.value)}
                     placeholder="e.g., Md. Rakibul Alam"
-                    className="w-full px-3 py-1.5 text-xs font-semibold border border-slate-300 rounded-sm focus:ring-1 focus:ring-blue-900 focus:border-blue-900 outline-none bg-white text-slate-900 placeholder:text-slate-400"
+                    className="w-full px-3 py-2 text-xs font-semibold border border-slate-300 rounded-sm focus:ring-1 focus:ring-blue-900 focus:border-blue-900 outline-none bg-white text-slate-900 placeholder:text-slate-400"
                   />
                 </div>
 
                 {/* Designation / Dept */}
                 <div className="sm:col-span-3">
-                  <label className="block sm:hidden text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label className="block sm:hidden text-xs font-bold text-slate-500 uppercase mb-1">
                     Designation
                   </label>
                   <input
@@ -186,7 +186,7 @@ export const TeacherLegendEditor: React.FC<TeacherLegendEditorProps> = ({
                     value={teacher.designation || ''}
                     onChange={(e) => handleUpdateTeacher(teacher.id, 'designation', e.target.value)}
                     placeholder="e.g., Lecturer, CSE"
-                    className="w-full px-3 py-1.5 text-xs font-medium text-slate-700 border border-slate-300 rounded-sm focus:ring-1 focus:ring-blue-900 focus:border-blue-900 outline-none bg-white placeholder:text-slate-400"
+                    className="w-full px-3 py-2 text-xs font-medium text-slate-700 border border-slate-300 rounded-sm focus:ring-1 focus:ring-blue-900 focus:border-blue-900 outline-none bg-white placeholder:text-slate-400"
                   />
                 </div>
 
@@ -195,7 +195,7 @@ export const TeacherLegendEditor: React.FC<TeacherLegendEditorProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRemoveTeacher(teacher.id)}
-                    className="p-1.5 text-slate-400 hover:text-red-700 hover:bg-red-50 rounded-sm transition-colors cursor-pointer"
+                    className="p-2 text-slate-400 hover:text-red-700 hover:bg-red-50 rounded-sm transition-colors cursor-pointer"
                     title="Remove teacher from legend"
                   >
                     <Trash2 className="w-4 h-4" />

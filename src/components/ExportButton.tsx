@@ -149,7 +149,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           <button
             type="button"
             onClick={() => setScale(1)}
-            className={`px-2 py-0.5 rounded-2xs font-bold transition-colors cursor-pointer uppercase ${
+            className={`px-2 py-1.5 rounded-2xs font-bold transition-colors cursor-pointer uppercase ${
               scale === 1 ? 'bg-blue-900 text-white border border-blue-700' : 'text-slate-400 hover:text-white'
             }`}
           >
@@ -158,7 +158,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           <button
             type="button"
             onClick={() => setScale(2)}
-            className={`px-2 py-0.5 rounded-2xs font-bold transition-colors cursor-pointer uppercase ${
+            className={`px-2 py-1.5 rounded-2xs font-bold transition-colors cursor-pointer uppercase ${
               scale === 2 ? 'bg-blue-900 text-white border border-blue-700' : 'text-slate-400 hover:text-white'
             }`}
             title="Recommended for crisp printing and Retina screens"
@@ -168,7 +168,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           <button
             type="button"
             onClick={() => setScale(3)}
-            className={`px-2 py-0.5 rounded-2xs font-bold transition-colors cursor-pointer uppercase ${
+            className={`px-2 py-1.5 rounded-2xs font-bold transition-colors cursor-pointer uppercase ${
               scale === 3 ? 'bg-blue-900 text-white border border-blue-700' : 'text-slate-400 hover:text-white'
             }`}
           >
