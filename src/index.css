@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@variant dark (&:where(.dark, .dark *));
+
 @media print {
   body * {
     visibility: hidden;
@@ -19,10 +21,8 @@
     padding: 0 !important;
     margin: 0 !important;
   }
-  /* Force landscape print if browser supports */
   @page {
     size: A4 landscape;
     margin: 10mm;
   }
 }
-

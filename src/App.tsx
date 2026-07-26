@@ -9,6 +9,7 @@ import {
   TeacherLegendItem
 } from './types';
 import { useLocalStorage } from './utils/useLocalStorage';
+import { useTheme } from './hooks/useTheme';
 import { HeaderInfoEditor } from './components/HeaderInfoEditor';
 import { DayPeriodInput } from './components/DayPeriodInput';
 import { TeacherLegendEditor } from './components/TeacherLegendEditor';
@@ -20,17 +21,16 @@ import {
   Eye,
   Edit3,
   HelpCircle,
-  GraduationCap
+  GraduationCap,
+  Sun,
+  Moon
 } from 'lucide-react';
 
 export default function App() {
-  // All state lives in the parent component; persisted to localStorage
   const [routineData, setRoutineData] = useLocalStorage<RoutineData>('bgctub-routine-data', SAMPLE_CSE_ROUTINE);
-
-  // Mobile tab switcher
   const [mobileTab, setMobileTab] = useState<'form' | 'preview'>('form');
+  const { theme, toggleTheme, isDark } = useTheme();
 
-  // Update top header info (semester, section, dept, room)
   const handleUpdateHeader = (updated: Partial<RoutineData>) => {
     setRoutineData((prev) => ({
       ...prev,
@@ -38,7 +38,6 @@ export default function App() {
     }));
   };
 
-  // Update schedule for an entire day (e.g., toggling OFF DAY or bulk copy/clear)
   const handleUpdateDaySchedule = (day: DayName, updatedDay: DaySchedule) => {
     setRoutineData((prev) => ({
       ...prev,
@@ -49,7 +48,6 @@ export default function App() {
     }));
   };
 
-  // Update a single period slot within a specific day
   const handleUpdatePeriodSlot = (day: DayName, periodId: number, slot: PeriodSlot) => {
     setRoutineData((prev) => {
       const currentDay = prev.schedule[day] || { enabled: true, periods: {} };
@@ -69,7 +67,6 @@ export default function App() {
     });
   };
 
-  // Update teacher legend array
   const handleUpdateTeachers = (teachers: TeacherLegendItem[]) => {
     setRoutineData((prev) => ({
       ...prev,
@@ -77,13 +74,11 @@ export default function App() {
     }));
   };
 
-  // Load preset routine
   const handleLoadPreset = (preset: RoutineData) => {
     setRoutineData(JSON.parse(JSON.stringify(preset)));
-    setMobileTab('preview'); // Switch to preview on mobile to show off the loaded routine
+    setMobileTab('preview');
   };
 
-  // Reset to empty initial state
   const handleReset = () => {
     if (confirm('Are you sure you want to clear all inputs and reset to an empty routine?')) {
       setRoutineData(JSON.parse(JSON.stringify(INITIAL_ROUTINE_DATA)));
@@ -92,9 +87,9 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800 font-sans pb-16 selection:bg-blue-900 selection:text-white">
+    <div className="min-h-screen bg-slate-100 dark:bg-slate-900 text-slate-800 dark:text-slate-200 font-sans pb-16 selection:bg-blue-900 selection:text-white transition-colors duration-200">
       {/* App Navbar / Banner */}
-      <header className="bg-slate-900 text-white sticky top-0 z-30 shadow-md border-b-2 border-blue-900">
+      <header className="bg-slate-900 dark:bg-slate-950 text-white sticky top-0 z-30 shadow-md border-b-2 border-blue-900">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-blue-900 rounded-sm shadow-sm text-white flex items-center justify-center border border-blue-700">
@@ -113,28 +108,40 @@ export default function App() {
             </div>
           </div>
 
-          {/* Mobile Tab Switcher */}
-          <div className="flex lg:hidden w-full bg-slate-800 p-1 rounded-sm border border-slate-700 text-xs">
+          <div className="flex items-center gap-3">
+            {/* Theme Toggle Button */}
             <button
               type="button"
-              onClick={() => setMobileTab('form')}
-              className={`flex-1 py-2.5 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                mobileTab === 'form' ? 'bg-blue-900 text-white shadow-xs border border-blue-700' : 'text-slate-300'
-              }`}
+              onClick={toggleTheme}
+              className="p-2 rounded-sm bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-300 hover:text-white transition-all cursor-pointer"
+              title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             >
-              <Edit3 className="w-4 h-4" />
-              Edit Form & Schedule
+              {isDark ? <Sun className="w-5 h-5 text-amber-400" /> : <Moon className="w-5 h-5 text-blue-300" />}
             </button>
-            <button
-              type="button"
-              onClick={() => setMobileTab('preview')}
-              className={`flex-1 py-2.5 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
-                mobileTab === 'preview' ? 'bg-emerald-800 text-white shadow-xs border border-emerald-600' : 'text-slate-300'
-              }`}
-            >
-              <Eye className="w-4 h-4" />
-              Live Preview & Export
-            </button>
+
+            {/* Mobile Tab Switcher */}
+            <div className="flex lg:hidden w-full bg-slate-800 p-1 rounded-sm border border-slate-700 text-xs">
+              <button
+                type="button"
+                onClick={() => setMobileTab('form')}
+                className={`flex-1 py-2.5 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  mobileTab === 'form' ? 'bg-blue-900 text-white shadow-xs border border-blue-700' : 'text-slate-300'
+                }`}
+              >
+                <Edit3 className="w-4 h-4" />
+                Edit Form & Schedule
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileTab('preview')}
+                className={`flex-1 py-2.5 rounded-2xs font-bold flex items-center justify-center gap-1.5 transition-all ${
+                  mobileTab === 'preview' ? 'bg-emerald-800 text-white shadow-xs border border-emerald-600' : 'text-slate-300'
+                }`}
+              >
+                <Eye className="w-4 h-4" />
+                Live Preview & Export
+              </button>
+            </div>
           </div>
         </div>
       </header>
@@ -146,7 +153,7 @@ export default function App() {
           {/* EDITOR FORMS */}
           <div className={`w-full ${mobileTab === 'preview' ? 'hidden lg:block' : 'block'}`}>
             
-            {/* 1. Header Info Editor (Semester, Section, Dept) */}
+            {/* 1. Header Info Editor */}
             <HeaderInfoEditor
               data={routineData}
               onChange={handleUpdateHeader}
@@ -192,22 +199,23 @@ export default function App() {
               <ExportButton
                 targetId="routine-export-card"
                 fileNamePrefix={`BGCTUB_Routine_${routineData.semester.replace(/\s+/g, '_')}_${routineData.section.replace(/\s+/g, '')}`}
+                isDark={isDark}
               />
             </div>
 
             {/* Live Timetable Preview Card */}
-            <div className="bg-white rounded-sm shadow-md border border-slate-300 p-4 sm:p-5">
-              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-slate-200">
+            <div className="bg-white dark:bg-slate-800 rounded-sm shadow-md border border-slate-300 dark:border-slate-700 p-4 sm:p-5 transition-colors duration-200">
+              <div className="flex items-center justify-between pb-3 mb-4 border-b-2 border-slate-200 dark:border-slate-700">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-amber-500" />
-                  <h2 className="text-base font-black text-slate-800 uppercase tracking-tight">
+                  <h2 className="text-base font-black text-slate-800 dark:text-slate-100 uppercase tracking-tight">
                     Live Routine Preview
                   </h2>
-                  <span className="text-[10px] bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-2xs font-extrabold uppercase tracking-wider border border-emerald-300">
+                  <span className="text-[10px] bg-emerald-100 dark:bg-emerald-900 text-emerald-800 dark:text-emerald-200 px-2 py-0.5 rounded-2xs font-extrabold uppercase tracking-wider border border-emerald-300 dark:border-emerald-700">
                     Real-time
                   </span>
                 </div>
-                <span className="text-xs font-semibold text-slate-500 hidden sm:inline">
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 hidden sm:inline">
                   Updates instantly as you type
                 </span>
               </div>
@@ -217,11 +225,11 @@ export default function App() {
             </div>
 
             {/* Helpful instructions / tips card */}
-            <div className="mt-6 bg-slate-100 border border-slate-300 rounded-sm p-4 text-xs text-slate-800 flex items-start gap-3 shadow-2xs">
-              <HelpCircle className="w-5 h-5 text-blue-900 shrink-0 mt-0.5" />
+            <div className="mt-6 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-sm p-4 text-xs text-slate-800 dark:text-slate-300 flex items-start gap-3 shadow-2xs transition-colors duration-200">
+              <HelpCircle className="w-5 h-5 text-blue-900 dark:text-blue-400 shrink-0 mt-0.5" />
               <div className="space-y-1">
-                <p className="font-black uppercase tracking-wide text-blue-900">Pro-Tips for BGC Trust University Students & Class Representatives:</p>
-                <ul className="list-disc list-inside space-y-1 text-slate-700 font-medium">
+                <p className="font-black uppercase tracking-wide text-blue-900 dark:text-blue-400">Pro-Tips for BGC Trust University Students & Class Representatives:</p>
+                <ul className="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-400 font-medium">
                   <li>
                     <strong>Color Coding:</strong> Subjects are automatically assigned distinctive pastel colors. All theory and lab periods of the same course will match visually.
                   </li>
@@ -255,7 +263,7 @@ export default function App() {
       </main>
 
       {/* Website Footer */}
-      <footer className="bg-slate-900 text-slate-400 mt-12 py-6 border-t border-slate-800">
+      <footer className="bg-slate-900 dark:bg-slate-950 text-slate-400 mt-12 py-6 border-t border-slate-800 transition-colors duration-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-xs font-medium">
           <p>
             Developed by <span className="text-blue-400 font-black uppercase tracking-wide">Kazi Ahammad Ullah</span>

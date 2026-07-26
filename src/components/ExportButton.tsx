@@ -6,15 +6,19 @@ import { Download, FileText, Image as ImageIcon, Printer, Loader2, CheckCircle2 
 interface ExportButtonProps {
   targetId: string;
   fileNamePrefix?: string;
+  isDark?: boolean;
 }
 
 export const ExportButton: React.FC<ExportButtonProps> = ({
   targetId = 'routine-export-card',
   fileNamePrefix = 'BGCTUB_Class_Routine',
+  isDark = false,
 }) => {
   const [isExporting, setIsExporting] = useState<'png' | 'pdf' | null>(null);
   const [exportSuccess, setExportSuccess] = useState<string | null>(null);
-  const [scale, setScale] = useState<number>(2); // Default 2x high resolution
+  const [scale, setScale] = useState<number>(2);
+
+  const exportBgColor = isDark ? '#0f172a' : '#ffffff';
 
   const getTargetElement = (): HTMLElement | null => {
     const el = document.getElementById(targetId);
@@ -33,13 +37,12 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
     setExportSuccess(null);
 
     try {
-      // Small delay to ensure any CSS transitions or fonts are ready
       await new Promise((r) => setTimeout(r, 100));
 
       const dataUrl = await toPng(el, {
         cacheBust: true,
         pixelRatio: scale,
-        backgroundColor: '#ffffff',
+        backgroundColor: exportBgColor,
         style: {
           transform: 'scale(1)',
           transformOrigin: 'top left',
@@ -73,14 +76,12 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
     try {
       await new Promise((r) => setTimeout(r, 100));
 
-      // Generate high-res PNG first for crisp printing in PDF
       const dataUrl = await toPng(el, {
         cacheBust: true,
-        pixelRatio: Math.max(2, scale), // At least 2x for PDF print quality
-        backgroundColor: '#ffffff',
+        pixelRatio: Math.max(2, scale),
+        backgroundColor: exportBgColor,
       });
 
-      // Create landscape A4 PDF: 297mm x 210mm
       const pdf = new jsPDF({
         orientation: 'landscape',
         unit: 'mm',
@@ -88,15 +89,13 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
       });
 
       const imgProps = pdf.getImageProperties(dataUrl);
-      const pdfWidth = pdf.internal.pageSize.getWidth(); // 297 mm
-      const pdfHeight = pdf.internal.pageSize.getHeight(); // 210 mm
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
 
-      // Leave a 10mm margin on all sides: usable width = 277mm, usable height = 190mm
       const margin = 10;
       const usableWidth = pdfWidth - margin * 2;
       const usableHeight = pdfHeight - margin * 2;
 
-      // Calculate proportional dimensions to fit inside landscape A4
       const imgRatio = imgProps.width / imgProps.height;
       const usableRatio = usableWidth / usableHeight;
 
@@ -104,12 +103,10 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
       let finalHeight = usableWidth / imgRatio;
 
       if (usableRatio > imgRatio) {
-        // Image is taller relative to ratio, constrain by height
         finalHeight = usableHeight;
         finalWidth = usableHeight * imgRatio;
       }
 
-      // Center the image on the page
       const x = (pdfWidth - finalWidth) / 2;
       const y = (pdfHeight - finalHeight) / 2;
 
@@ -131,20 +128,20 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
   };
 
   return (
-    <div className="bg-slate-900 text-white rounded-sm shadow-xl p-5 border border-slate-800">
+    <div className="bg-slate-900 dark:bg-slate-800 text-white rounded-sm shadow-xl p-5 border border-slate-800 dark:border-slate-700 transition-colors duration-200">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h3 className="text-base font-black flex items-center gap-2 text-white uppercase tracking-tight">
             <Download className="w-5 h-5 text-blue-400" />
             Export & Download Routine Card
           </h3>
-          <p className="text-xs font-medium text-slate-300 mt-0.5">
+          <p className="text-xs font-medium text-slate-300 dark:text-slate-400 mt-0.5">
             Exports ONLY the routine card above (Header + Grid + Teacher Legend) without the editor controls.
           </p>
         </div>
 
         {/* Resolution Scale Option */}
-        <div className="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-sm border border-slate-700 text-xs">
+        <div className="flex items-center gap-2 bg-slate-800 dark:bg-slate-900 px-3 py-1.5 rounded-sm border border-slate-700 dark:border-slate-600 text-xs">
           <span className="text-slate-400 font-bold uppercase tracking-wider text-[11px]">Quality:</span>
           <button
             type="button"
@@ -177,7 +174,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
         </div>
       </div>
 
-      <div className="mt-4 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+      <div className="mt-4 pt-4 border-t border-slate-800 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Download PNG Button */}
           <button
@@ -213,7 +210,7 @@ export const ExportButton: React.FC<ExportButtonProps> = ({
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-black text-slate-200 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-sm border border-slate-700 transition-colors cursor-pointer uppercase tracking-wide"
+            className="inline-flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-black text-slate-200 bg-slate-800 dark:bg-slate-700 hover:bg-slate-700 dark:hover:bg-slate-600 hover:text-white rounded-sm border border-slate-700 dark:border-slate-600 transition-colors cursor-pointer uppercase tracking-wide"
             title="Direct browser print or save to PDF"
           >
             <Printer className="w-4 h-4" />
