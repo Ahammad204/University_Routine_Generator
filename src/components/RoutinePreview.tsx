@@ -92,8 +92,8 @@ export const RoutinePreview = forwardRef<HTMLDivElement, RoutinePreviewProps>(
                       <div className="text-xs uppercase font-black text-black dark:text-white tracking-wide">
                         {p.label}
                       </div>
-                      <div className="text-[10px] font-normal text-slate-300 dark:text-slate-400 opacity-80 mt-0.5 flex items-center justify-center gap-1">
-                        <Clock className="w-3 h-3 text-slate-400 inline" />
+                      <div className="text-[10px] font-normal text-slate-600 dark:text-slate-400 mt-0.5 flex items-center justify-center gap-1">
+                        <Clock className="w-3 h-3 text-slate-500 dark:text-slate-400 inline" />
                         {p.time}
                       </div>
                     </th>
