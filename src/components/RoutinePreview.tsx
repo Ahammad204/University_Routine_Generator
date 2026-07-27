@@ -32,13 +32,13 @@ export const RoutinePreview = forwardRef<HTMLDivElement, RoutinePreviewProps>(
           }}
         >
           {/* Top Professional Accent Border */}
-          <div className="absolute top-0 left-0 right-0 h-1.5 bg-blue-900" />
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-black dark:bg-white" />
 
           {/* Academic Header Banner */}
-          <div className="text-center pb-5 mb-8 border-b-2 border-blue-900">
-            <div className="flex items-center justify-center gap-2.5 text-blue-900 dark:text-blue-400 mb-1">
-              <School className="w-8 h-8 text-blue-900 dark:text-blue-400 shrink-0" />
-              <h1 className="text-2xl sm:text-3xl font-black tracking-tight uppercase text-blue-900 dark:text-blue-400">
+          <div className="text-center pb-5 mb-8 border-b-2 border-black dark:border-white">
+            <div className="flex items-center justify-center gap-2.5 text-black dark:text-white mb-1">
+              <School className="w-8 h-8 text-black dark:text-white shrink-0" />
+              <h1 className="text-2xl sm:text-3xl font-black tracking-tight uppercase text-black dark:text-white">
                 {data.universityName || 'BGC Trust University Bangladesh'}
               </h1>
             </div>
@@ -83,13 +83,13 @@ export const RoutinePreview = forwardRef<HTMLDivElement, RoutinePreviewProps>(
           <div className="overflow-hidden border border-slate-400 dark:border-slate-600 rounded-sm shadow-xs mb-8">
             <table className="w-full border-collapse text-left">
               <thead>
-                <tr className="bg-slate-800 dark:bg-slate-950 text-white text-[11px]">
-                  <th className="border border-slate-700 dark:border-slate-600 py-2.5 px-3 text-center uppercase font-black w-[110px] bg-slate-800 dark:bg-slate-950">
+                <tr className="bg-white dark:bg-black text-black dark:text-white text-[11px]">
+                  <th className="border border-slate-700 dark:border-slate-600 py-2.5 px-3 text-center uppercase font-black w-[110px] bg-white dark:bg-black">
                     Day / Time
                   </th>
                   {PERIODS.map((p) => (
                     <th key={p.id} className="border border-slate-700 dark:border-slate-600 px-2 py-2 text-center font-bold">
-                      <div className="text-xs uppercase font-black text-white tracking-wide">
+                      <div className="text-xs uppercase font-black text-black dark:text-white tracking-wide">
                         {p.label}
                       </div>
                       <div className="text-[10px] font-normal text-slate-300 dark:text-slate-400 opacity-80 mt-0.5 flex items-center justify-center gap-1">
@@ -154,7 +154,7 @@ export const RoutinePreview = forwardRef<HTMLDivElement, RoutinePreviewProps>(
                                 {/* Subject Name */}
                                 <div className="mb-2 text-left">
                                   {hasSubject ? (
-                                    <p className="font-black text-xs sm:text-[13px] leading-snug text-slate-900 break-words line-clamp-3">
+                                    <p className="font-black text-xs sm:text-[13px] leading-snug text-black dark:text-white break-words line-clamp-3">
                                       {slot.subject}
                                     </p>
                                   ) : (
@@ -165,9 +165,9 @@ export const RoutinePreview = forwardRef<HTMLDivElement, RoutinePreviewProps>(
                                 </div>
 
                                 {/* Teacher Short Form & Room No. */}
-                                <div className="mt-auto pt-1.5 text-left border-t border-black/5 flex items-center justify-between">
+                                <div className="mt-auto pt-1.5 text-left border-t border-black/10 dark:border-white/10 flex items-center justify-between">
                                   {hasTeacher || roomText ? (
-                                    <div className="text-[11px] font-bold tracking-tight text-slate-800 flex flex-nowrap items-center gap-1.5 leading-tight">
+                                    <div className="text-[11px] font-bold tracking-tight text-black dark:text-white flex flex-nowrap items-center gap-1.5 leading-tight">
                                       {hasTeacher && (
                                         <span className={`font-black uppercase tracking-tight ${palette.text}`}>
                                           {slot.teacher.trim()}
@@ -177,7 +177,7 @@ export const RoutinePreview = forwardRef<HTMLDivElement, RoutinePreviewProps>(
                                         <span className="text-slate-400 font-normal">|</span>
                                       )}
                                       {roomText && (
-                                        <span className="font-extrabold text-slate-800 whitespace-nowrap">
+                                        <span className="font-extrabold text-black dark:text-white whitespace-nowrap">
                                           {roomText}
                                         </span>
                                       )}
@@ -247,7 +247,7 @@ export const RoutinePreview = forwardRef<HTMLDivElement, RoutinePreviewProps>(
             </div>
           </div>
           <div className="mt-2 text-center text-[10px] text-slate-500 dark:text-slate-400 font-semibold">
-            Developed by <span className="text-blue-900 dark:text-blue-400 font-black uppercase tracking-wide">Kazi Ahammad Ullah</span>
+            Developed by                     <span className="text-black dark:text-white font-black uppercase tracking-wide">Kazi Ahammad Ullah</span>
           </div>
         </div>
       </div>
